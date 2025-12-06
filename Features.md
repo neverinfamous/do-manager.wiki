@@ -275,6 +275,49 @@ Timeline of operations in last 24 hours and 7 days.
 
 ---
 
+## Centralized Error Logging
+
+Structured error logging system for consistent error handling across all modules.
+
+### Features
+
+| Feature | Description |
+|---------|-------------|
+| **Structured Payloads** | Consistent format with module, operation, context, and metadata |
+| **Error Codes** | Module-prefixed codes like `NS_CREATE_FAILED`, `INST_DELETE_FAILED` |
+| **Severity Levels** | error, warning, info |
+| **Webhook Integration** | Automatic webhook triggers for job failures |
+| **Stack Traces** | Full stack traces captured for debugging |
+
+### Log Format
+
+```
+[LEVEL] [module] [CODE] message (context)
+```
+
+Example:
+```
+[ERROR] [namespaces] [NS_CREATE_FAILED] Failed to create namespace (ns: abc123)
+```
+
+### Error Code Prefixes
+
+| Module | Prefix |
+|--------|--------|
+| namespaces | `NS` |
+| instances | `INST` |
+| storage | `STG` |
+| alarms | `ALM` |
+| backup | `BKP` |
+| batch | `BCH` |
+| search | `SRC` |
+| metrics | `MTR` |
+| jobs | `JOB` |
+| webhooks | `WHK` |
+| health | `HLT` |
+
+---
+
 ## User Experience
 
 ### Themes

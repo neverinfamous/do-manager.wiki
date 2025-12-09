@@ -54,6 +54,13 @@ All notable changes to DO Manager.
   - Replaced all `||` with `??` for nullish coalescing
   - Converted all validation checks to optional chaining
   - Fixed index signature property access to use bracket notation
+- **Build Optimization**: Reduced bundle size and improved initial page load
+  - Replaced 2MB Vite placeholder favicon with inline SVG data URI (~300 bytes)
+  - Implemented lazy loading for tab-based feature components with React.lazy and Suspense:
+    - HealthDashboard, JobHistory, MetricsDashboard, GlobalSearch, WebhookManager now load on-demand
+    - Added loading spinner fallback during chunk loading
+  - Main bundle reduced from 398KB → 360KB (-10%)
+  - ~42KB of feature code now loads only when respective tabs are accessed
 
 ---
 

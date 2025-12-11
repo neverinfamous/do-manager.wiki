@@ -66,19 +66,40 @@ Real-time filtering by instance name or object ID.
 
 ## SQL Console
 
-For SQLite-backed Durable Objects, execute raw SQL queries directly.
+For SQLite-backed Durable Objects, execute raw SQL queries with a feature-rich editor.
 
-### Query Builder Templates
+### Enhanced SQL Editor
 
-| Template | Query |
-|----------|-------|
-| Select All Rows | `SELECT * FROM table LIMIT 100` |
-| Row Count | `SELECT COUNT(*) FROM table` |
-| Table Schema | `PRAGMA table_info(table)` |
-| List All Tables | `SELECT name FROM sqlite_master` |
-| List Indexes | `PRAGMA index_list(table)` |
-| Sample Rows | Random 10 rows from table |
-| Create Table | Boilerplate for new table creation |
+| Feature | Description |
+|---------|-------------|
+| **Syntax Highlighting** | Prism.js-powered SQL highlighting with line numbers |
+| **Real-time Validation** | Live error detection with inline squiggly underlines |
+| **Hover Documentation** | Tooltips for SQL keywords and functions |
+| **Context Autocomplete** | Smart suggestions for keywords, table names, and columns |
+| **Smart Indentation** | Auto-pairing brackets/quotes and Tab indentation |
+| **Format Button** | One-click SQL formatting (SQLite dialect) |
+| **Copy Button** | Copy query to clipboard with visual feedback |
+| **Word Wrap Toggle** | Toggle line wrapping in editor |
+
+### Editor Preferences
+
+| Setting | Description |
+|---------|-------------|
+| **Enable SQL Suggestions** | Toggle autocomplete popup (persisted to localStorage) |
+| **Allow Destructive Queries** | Enable DROP, DELETE, TRUNCATE statements |
+
+### Quick Queries
+
+Pre-built SQL templates for common operations, grouped by category:
+
+| Category | Templates |
+|----------|-----------|
+| **Information** | Show All Objects, Show All Tables, Show CREATE Statement, Foreign Keys, Indexes, Table Schema |
+| **Select Data** | Count Rows, Select All, Select with JOIN, LIKE, WHERE |
+| **Modify Data** | Insert Row, Update Rows, Delete Rows |
+| **Table Management** | Create Table, Add Column, Create/Drop Index, Rename/Drop Table |
+
+Templates use ALL_CAPS placeholders (e.g., `TABLE_NAME`) — double-click to select and replace.
 
 ### Saved Queries
 Store frequently used queries per namespace for quick access.
@@ -135,7 +156,7 @@ Select multiple keys with checkboxes for batch operations.
 
 ### Import/Export
 - **Export** — Download selected keys as JSON with instance/namespace metadata
-- **Import** — Upload JSON files to bulk import keys into instance storage
+- **Import** — Upload JSON files or paste JSON directly to bulk import keys into instance storage
 
 ---
 

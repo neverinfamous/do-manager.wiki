@@ -4,9 +4,84 @@ All notable changes to DO Manager.
 
 ---
 
-## [Unreleased]
+## [1.1.0] - 2025-12-10
+- Added Cloudflare Dashboard icon-link to the main header for quick access to Durable Objects panel.
+- **Search Optimization** - Significant performance improvements for all search features
+  - **Frontend Caching**: Implemented 5-minute cache TTL for search results using `searchApi` caching layer
+  - **Bypassing Cache**: API functions now support `skipCache` param; UI uses cache on mount but bypasses on manual refresh
+  - **Backend Parallelization**: Replaced sequential instance querying with batched parallel execution (max 5 items concurrently) for Key and Value searches
+  - **Upfront Indexing**: Backend now builds namespace-to-instance index upfront to reduce D1 query volume
+  - **Structured Error Logging**: Refactored search backend to use centralized `error-logger` with consistent formatting and metadata
+  - Improves response times for global searches across multiple namespaces
+- **Build Optimization**: Reduced main bundle size by 48% (702 KB → 364 KB)
+  - Added `sql-tools` chunk for sql-formatter and prismjs (270 KB on-demand)
+  - Added `fflate` chunk for ZIP library (9 KB on-demand)
+  - Lazy-loaded SqlConsole component (60 KB, loads only when accessing SQLite tab)
+  - Main bundle now well under Vite's 500 KB warning threshold
+- **Namespace Color Tags** - Color tags for visual organization of namespaces
+  - Grid view: Colored left border + color picker button below namespace title
+  - List view: Color column with palette picker
+  - Same 9 color palette as instances (red, orange, yellow, green, teal, blue, purple, pink, gray)
+  - New database migration (`phase9.sql`) adds `color TEXT` column to namespaces table
+  - New API endpoint: `PUT /api/namespaces/:id/color`
+- **Expanded Color Picker** - Upgraded from 9 to 27 colors for both Instances and Namespaces
+  - New 6-column grid layout matching d1-manager design
+  - Colors organized by hue families (Reds & Pinks, Oranges & Yellows, Greens & Teals, Blues & Purples, Neutrals)
+  - New colors include: light/dark variants, rose, amber, lime, emerald, cyan, sky, indigo, violet, fuchsia, slate, zinc
+  - Fixed dropdown positioning for better behavior in scrollable containers
+- **Instance Tags** - Tag instances for organization and searchability
+  - Add freeform text tags to any instance (max 20 tags, 50 chars each)
+  - Tags can be `key:value` style (e.g., `team:backend`, `env:production`)
+  - New **Tag Search** tab in Global Search (works for ALL namespaces, no admin hooks required)
+  - Tag filtering in Instance List search box (searches name, object ID, and tags)
+  - Edit tags via new Tag button in Instance List view actions
+  - New `TagEditor` component with keyboard navigation, paste support, and accessibility
+  - New database migration (`phase10.sql`) adds `tags` column to instances table
+  - New API endpoints: `PUT /api/instances/:id/tags`, `POST /api/search/tags`
+
 
 ### Added
+- **Automated Database Migrations**: In-app database upgrade system with visual banner
+  - Yellow upgrade banner appears when schema migrations are pending
+  - One-click "Upgrade Now" button to apply all pending migrations
+  - Automatic legacy installation detection for existing deployments
+  - Green success banner after successful upgrade (auto-hides after 5 seconds)
+  - Schema version tracking via `schema_version` table
+  - Four migrations: initial_schema, webhooks, alarm_history, saved_queries_and_colors
+  - New API endpoints: `GET /api/migrations/status`, `POST /api/migrations/apply`, `POST /api/migrations/mark-legacy`
+  - Full WCAG accessibility compliance with ARIA labels and keyboard navigation
+- **List/Grid View Toggle** - New List view for Namespaces and Instances with Grid/List toggle
+  - Sortable table columns (Namespaces: Name, Added; Instances: Name, Size, Last Accessed)
+  - Inline action buttons (Browse, Download, Clone, Settings/Rename, Delete)
+  - Status badges for storage type, Admin Hook, alarms, storage quota
+  - List mode is the default; user preference persisted to localStorage per view
+- **Instance Count on Namespaces Page** - Display number of tracked instances per namespace
+  - Grid view: Shows "Instances: X" row in each namespace card
+  - List view: Sortable "Instances" column in the table
+  - Efficient SQL query using LEFT JOIN with COUNT (leverages existing index)
+- **SQL Console Enhancements** - Rich SQL editor features migrated from d1-manager
+  - Prism.js syntax highlighting with line numbers
+  - Real-time SQL validation with inline error indicators (squiggly underlines)
+  - Hover documentation tooltips for SQL keywords and functions
+  - Context-aware autocomplete popup (keywords, table names, column names)
+  - Smart bracket pairing and indentation
+  - Format button (using `sql-formatter` with SQLite dialect)
+  - Copy button with clipboard feedback
+  - Word wrap toggle in editor toolbar
+  - Enable/disable SQL suggestions toggle (persisted to localStorage)
+  - Allow destructive queries toggle (DROP, DELETE, TRUNCATE)
+  - **Quick Queries** dropdown with grouped SQL templates (Information, Select Data, Modify Data, Table Management)
+- **Deep Clone Namespace** - Clone entire namespace including all instances and their storage data
+
+  - Toggle option in Clone Namespace dialog: "Configuration only" or "Deep Clone"
+  - Deep Clone requires admin hooks to be enabled
+  - **Two-phase atomic approach**: Phase 1 clones all storage, Phase 2 batch-inserts D1 records
+  - Uses D1 batch operations for atomic instance record creation
+  - Automatic rollback on failure (deletes partial data if cloning fails midway)
+  - Progress info and warnings for any instances that fail to clone
+- **Rename Instance** - Rename tracked instances via pencil icon in the instance list
+- **Rename Key** - Edit storage key names directly in the Edit Key dialog (previously the key field was read-only)
+- **Import Keys: JSON Paste Support** - Paste JSON directly into the Import Keys dialog as an alternative to file upload
 - **Centralized Error Logging System** - Full integration of structured error logging across all worker modules
   - **Converted 89 ad-hoc console calls** to use centralized `error-logger.ts` utility
   - **Routes converted** (14 files): storage, namespaces, backup, instances, webhooks, alarms, queries, metrics, batch, health, search, jobs, diff, export
@@ -19,6 +94,11 @@ All notable changes to DO Manager.
   - **Context-rich metadata**: module, operation, namespaceId, instanceId, userId
   - **Zero console calls in routes** — all routing logic uses centralized logger
   - **Intentional exceptions** documented in webhooks.ts (circular dependency) and helpers.ts (no env access)
+
+### Fixed
+- **Alarm Job History** - `delete_alarm` now logs to Job History (previously only `set_alarm` was tracked)
+- **Alarm Indicator Persistence** - Alarm indicator on Instances page now correctly clears after deleting an alarm (cache invalidation was missing)
+- **Alarm Completion Detection** - `alarm_completed` now appears in Job History when alarms fire; alarm indicators update correctly when viewing Instances page (previously required visiting Health tab)
 
 ### Changed
 - **Maximum TypeScript Strictness** - All strict type-checking options enabled
@@ -63,6 +143,25 @@ All notable changes to DO Manager.
   - ~42KB of feature code now loads only when respective tabs are accessed
 
 ---
+
+### Performance Improvements
+- **Frontend Caching Layer**
+  - Implemented centralized in-memory caching with configurable TTLs (5min default, 2min for metrics/health)
+  - Added smart validation with `skipCache` parameters for all API services
+  - Implemented "stale-while-revalidate" pattern for instant page loads on return visits
+  - Automatic cache invalidation for all mutation operations (create, update, delete)
+- **Rate Limit Protection**
+  - Added exponential backoff retry logic (2s -> 4s -> 8s) for 429/503/504 errors
+  - Implemented resilient fetch wrapper for all API calls to handle network flakiness
+  - Prevents UI crashes during transient API failures
+- **Backend Optimization**
+  - **Batch Query Execution**: Refactored `health.ts` to execute 8 independent D1 queries in parallel
+  - **Instance List Optimization**: Batched count and list queries in `instances.ts`
+  - Significantly reduced Health Dashboard load latency by ~60%
+
+### Changed
+- Refactored all 14 API service files to use shared `apiFetch` utility with built-in retry and caching support
+- Standardized error handling across frontend data layer
 
 ## [1.0.0] - 2025-11-29
 

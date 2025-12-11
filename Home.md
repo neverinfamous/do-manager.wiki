@@ -2,7 +2,7 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/do--manager-blue?logo=github)](https://github.com/neverinfamous/do-manager)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-![Version](https://img.shields.io/badge/version-v1.0.0-green)
+![Version](https://img.shields.io/badge/version-v1.1.0-green)
 ![Status](https://img.shields.io/badge/status-Stable-brightgreen)
 [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/do-manager)](https://hub.docker.com/r/writenotenow/do-manager)
 
@@ -53,8 +53,8 @@ DO Manager provides a visual interface for managing Cloudflare Durable Objects w
 - Compare storage between two instances
 
 ### SQL Console
-- Execute raw SQL against SQLite storage
-- Pre-built query templates
+- Enhanced SQL editor with syntax highlighting
+- Real-time validation and autocomplete
 - Save frequently used queries
 
 ### Batch Operations
@@ -74,7 +74,7 @@ DO Manager provides a visual interface for managing Cloudflare Durable Objects w
 ## Support
 
 - **Bug Reports:** [GitHub Issues](https://github.com/neverinfamous/do-manager/issues)
-- **Feature Requests:** [GitHub Discussions](https://github.com/neverinfamous/do-manager/discussions)
+
 - **Email:** admin@adamic.tech
 
 ---

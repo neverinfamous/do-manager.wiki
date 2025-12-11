@@ -247,7 +247,7 @@ docker logs do-manager
 If your issue isn't listed here:
 
 1. **Search Issues:** [GitHub Issues](https://github.com/neverinfamous/do-manager/issues)
-2. **Ask a Question:** [GitHub Discussions](https://github.com/neverinfamous/do-manager/discussions)
+
 3. **Email Support:** admin@adamic.tech
 
 When reporting issues, include:

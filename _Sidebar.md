@@ -6,6 +6,7 @@
 - [Quick Start](Getting-Started)
 - [Installation](Installation)
 - [Docker Deployment](Docker-Deployment)
+- [Migration Guide](Migration-Guide)
 
 ---
 

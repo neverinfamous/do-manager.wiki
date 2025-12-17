@@ -6,6 +6,9 @@ All notable changes to DO Manager.
 
 ## [1.1.0] - 2025-12-10
 
+### Documentation
+- **Added** [Migration Guide](Migration-Guide) to wiki - Comprehensive documentation for the automated in-app migration system covering all 6 schema migrations
+
 ### Security
 - **CVE-2025-62408** - Fixed c-ares vulnerability in Docker image by explicitly upgrading from 1.34.5-r0 to 1.34.6-r0
 - Added Cloudflare Dashboard icon-link to the main header for quick access to Durable Objects panel.

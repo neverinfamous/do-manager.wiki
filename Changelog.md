@@ -5,6 +5,9 @@ All notable changes to DO Manager.
 ---
 
 ## [1.1.0] - 2025-12-10
+
+### Security
+- **CVE-2025-62408** - Fixed c-ares vulnerability in Docker image by explicitly upgrading from 1.34.5-r0 to 1.34.6-r0
 - Added Cloudflare Dashboard icon-link to the main header for quick access to Durable Objects panel.
 - **Search Optimization** - Significant performance improvements for all search features
   - **Frontend Caching**: Implemented 5-minute cache TTL for search results using `searchApi` caching layer

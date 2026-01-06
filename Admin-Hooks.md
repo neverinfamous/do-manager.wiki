@@ -178,6 +178,18 @@ All endpoints are prefixed with the base path (default: `/admin`).
 | `/admin/export` | GET | Export all storage as JSON |
 | `/admin/import` | POST | Import data from JSON |
 
+### Freeze Operations
+
+Used for migration cutover mode "Copy + Freeze Source".
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/admin/:name/freeze` | PUT | Freeze instance (block writes) |
+| `/admin/:name/freeze` | DELETE | Unfreeze instance (allow writes) |
+| `/admin/:name/freeze` | GET | Get current freeze status |
+
+When frozen, PUT, DELETE, and IMPORT operations return `423 Locked`.
+
 ---
 
 ## Request/Response Formats

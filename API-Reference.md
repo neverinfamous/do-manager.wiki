@@ -143,6 +143,38 @@ Content-Type: application/json
 DELETE /api/instances/:id
 ```
 
+### Migrate Instance
+
+```
+POST /api/instances/:id/migrate
+Content-Type: application/json
+
+{
+  "targetNamespaceId": "namespace-id",
+  "targetInstanceName": "new-instance-name",
+  "cutoverMode": "copy",
+  "runVerification": true,
+  "migrateAlarms": false
+}
+```
+
+**Cutover Modes:**
+- `copy` — Source unchanged
+- `copy_freeze` — Source frozen (read-only)
+- `copy_delete` — Source deleted after migration
+
+**Response:**
+```json
+{
+  "success": true,
+  "newInstance": { "id": "...", "name": "...", ... },
+  "sourceFrozen": false,
+  "sourceDeleted": false,
+  "verification": { "passed": true, "sourceKeyCount": 10, "targetKeyCount": 10 },
+  "warnings": []
+}
+```
+
 ---
 
 ## Storage

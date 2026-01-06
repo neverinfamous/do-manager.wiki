@@ -59,6 +59,19 @@ Compare storage between two instances side-by-side to see:
 - Keys with different values
 - Matching keys
 
+### Instance Migration
+Migrate instances between namespaces with full data transfer. Requires admin hooks enabled on both source and target namespaces.
+
+| Cutover Mode | Behavior |
+|--------------|----------|
+| **Copy Only** | Source instance remains unchanged |
+| **Copy + Freeze** | Source becomes read-only (blocks writes via 423 response) |
+| **Copy + Delete** | Source instance deleted after successful migration |
+
+**Options:**
+- **Verification** — Compare key counts after migration to ensure data integrity
+- **Alarm Migration** — Transfer scheduled alarm state to the new instance
+
 ### Search & Filter
 Real-time filtering by instance name or object ID.
 

@@ -4,6 +4,31 @@ All notable changes to DO Manager.
 
 ---
 
+## [1.2.0] - 2026-01-05
+
+### Added
+- **Instance Migration** - Migrate instances between namespaces with full data transfer
+  - **Three Cutover Modes:**
+    - `Copy Only` — Source instance remains unchanged
+    - `Copy + Freeze Source` — Source becomes read-only after migration (writes blocked)
+    - `Copy + Delete Source` — Source instance deleted after successful migration
+  - **Optional Verification** — Post-migration key count comparison to ensure data integrity
+  - **Alarm Migration** — Optionally migrate scheduled alarm state to new instance
+  - **UI Integration** — "Migrate to Namespace..." button in both grid and list views
+  - New API endpoint: `POST /api/instances/:id/migrate`
+  - New job type: `migrate_instance` in Job History
+
+### Changed
+- **Admin Hooks Package** (`do-manager-admin-hooks`) - Added freeze/unfreeze functionality
+  - New endpoints: `PUT /admin/:name/freeze`, `DELETE /admin/:name/freeze`, `GET /admin/:name/freeze`
+  - Frozen instances return 423 (Locked) on write operations (put, delete, import)
+  - Required for `Copy + Freeze Source` migration mode
+
+### Fixed
+- **Local Development Auth** — Fixed authentication bypass detection when running `wrangler dev` with custom routes configured
+
+---
+
 ## [1.1.0] - 2025-12-10
 
 ### Documentation

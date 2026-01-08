@@ -4,6 +4,40 @@ All notable changes to DO Manager.
 
 ---
 
+## [Unreleased]
+
+---
+
+## [1.3.0] - 2026-01-08
+
+### Changed
+- **Dependency Updates**
+  - `@cloudflare/workers-types` 4.20251229.0 → 4.20260108.0
+  - `esbuild` 0.27.1 → 0.27.2
+  - `globals` 16.5.0 → 17.0.0
+  - `typescript-eslint` 8.50.1 → 8.52.0
+  - `vite` 7.3.0 → 7.3.1
+  - `wrangler` 4.56.0 → 4.58.0
+
+### Added
+- **Granular Webhook Events** - Added 7 new webhook event types for fine-grained notifications
+  - **Storage events**: `storage_create`, `storage_update`, `storage_delete`
+  - **Instance events**: `instance_create`, `instance_delete`
+  - **Import/Export events**: `import_complete`, `export_complete`
+  - Total webhook events: 6 → 13 (matching kv-manager parity)
+- **Enhanced Metrics Dashboard** - Complete rewrite using Cloudflare's GraphQL Analytics API
+  - **Tabbed interface**: Invocations | Storage | Subrequests views
+  - **All 4 DO datasets**: Now queries `durableObjectsInvocationsAdaptiveGroups`, `durableObjectsPeriodicGroups`, `durableObjectsStorageGroups`, and `durableObjectsSubrequestsAdaptiveGroups`
+  - **Namespace filtering**: Filter metrics to specific DO namespaces via `scriptName`
+  - **Latency percentiles**: Real P50/P90/P99 wall time metrics (replacing estimated values)
+  - **Storage tab**: Storage bytes and keys tracking with trend visualization
+  - **Subrequests tab**: External API call monitoring unique to Durable Objects
+  - **Time range selection**: Switch between 24h/7d/30d views
+  - **2-minute caching**: Fast metrics with skip-cache refresh option
+  - Query all 4 Durable Objects GraphQL datasets for comprehensive analytics
+
+---
+
 ## [1.2.0] - 2026-01-05
 
 ### Added

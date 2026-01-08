@@ -268,12 +268,46 @@ Send HTTP notifications when key events occur.
 
 ### Supported Events
 
+#### Storage Events
+
+| Event | Trigger |
+|-------|---------|
+| `storage_create` | Key created in instance storage |
+| `storage_update` | Key value updated |
+| `storage_delete` | Key deleted from instance storage |
+
+#### Instance Events
+
+| Event | Trigger |
+|-------|---------|
+| `instance_create` | New instance created/tracked |
+| `instance_delete` | Instance deleted |
+
+#### Import/Export Events
+
+| Event | Trigger |
+|-------|---------|
+| `import_complete` | Import operation finished |
+| `export_complete` | Export operation finished |
+
+#### Backup/Restore Events
+
 | Event | Trigger |
 |-------|---------|
 | `backup_complete` | Backup finished successfully |
 | `restore_complete` | Restore finished successfully |
+
+#### Alarm Events
+
+| Event | Trigger |
+|-------|---------|
 | `alarm_set` | Alarm was created |
 | `alarm_deleted` | Alarm was deleted |
+
+#### Job Events
+
+| Event | Trigger |
+|-------|---------|
 | `job_failed` | Any job failed |
 | `batch_complete` | Batch operation finished |
 

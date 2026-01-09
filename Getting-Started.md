@@ -6,7 +6,7 @@ This guide covers local development setup. For production deployment, see [Insta
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 18+
+- [Node.js](https://nodejs.org/) 20+
 - [Cloudflare account](https://dash.cloudflare.com/sign-up)
 - Git
 

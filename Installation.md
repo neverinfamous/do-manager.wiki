@@ -6,7 +6,7 @@ Complete production deployment guide for DO Manager on Cloudflare Workers.
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 18+
+- [Node.js](https://nodejs.org/) 20+
 - [Cloudflare account](https://dash.cloudflare.com/sign-up)
 - Cloudflare Workers subscription (free tier works)
 

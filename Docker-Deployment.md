@@ -65,8 +65,6 @@ Open **http://localhost:8787**
 Create `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
-
 services:
   do-manager:
     image: writenotenow/do-manager:latest
@@ -98,7 +96,7 @@ POLICY_AUD=your_cloudflare_access_aud_tag
 Run:
 
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 ---
@@ -121,7 +119,7 @@ docker-compose up -d
 | Tag | Description |
 |-----|-------------|
 | `latest` | Latest stable release |
-| `v1.1.0` | Specific version (recommended for production) |
+| `v1.3.0` | Specific version (recommended for production) |
 | `sha-XXXXXX` | Commit SHA for reproducible builds |
 
 ---
@@ -160,7 +158,7 @@ docker stop do-manager && docker rm do-manager
 
 **Docker Compose:**
 ```bash
-docker-compose pull && docker-compose up -d
+docker compose pull && docker compose up -d
 ```
 
 ---

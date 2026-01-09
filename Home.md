@@ -39,7 +39,7 @@ DO Manager provides a visual interface for managing Cloudflare Durable Objects w
 
 | Layer | Technologies |
 |-------|--------------|
-| **Frontend** | React 19.2.0, TypeScript 5.9.3, Vite 7.2.4, Tailwind CSS 4.1.17, shadcn/ui |
+| **Frontend** | React 19.2.3, TypeScript 5.9.3, Vite 7.3.1, Tailwind CSS 4.1.17, shadcn/ui |
 | **Backend** | Cloudflare Workers, D1, R2, Zero Trust |
 
 ---

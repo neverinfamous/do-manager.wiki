@@ -6,6 +6,12 @@ All notable changes to DO Manager.
 
 ## [Unreleased]
 
+### Changed
+- **Dependency Updates**
+  - `@cloudflare/workers-types` 4.20260108.0 → 4.20260109.0
+  - `vite` 7.3.0 → 7.3.1
+  - `wrangler` 4.56.0 → 4.58.0
+
 ---
 
 ## [1.3.0] - 2026-01-08

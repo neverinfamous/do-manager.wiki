@@ -6,7 +6,12 @@ All notable changes to DO Manager.
 
 ## [Unreleased]
 
-No unreleased changes.
+### Changed
+- **Dependency Updates**
+  - `@cloudflare/workers-types` 4.20260109.0 → 4.20260113.0
+  - `@types/node` 25.0.3 → 25.0.7
+  - `@types/react` 19.2.7 → 19.2.8
+  - `typescript-eslint` 8.52.0 → 8.53.0
 
 ---
 

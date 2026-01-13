@@ -6,11 +6,7 @@ All notable changes to DO Manager.
 
 ## [Unreleased]
 
-### Changed
-- **Dependency Updates**
-  - `@cloudflare/workers-types` 4.20260108.0 → 4.20260109.0
-  - `vite` 7.3.0 → 7.3.1
-  - `wrangler` 4.56.0 → 4.58.0
+No unreleased changes.
 
 ---
 
@@ -18,8 +14,7 @@ All notable changes to DO Manager.
 
 ### Changed
 - **Dependency Updates**
-  - `@cloudflare/workers-types` 4.20251229.0 → 4.20260108.0
-  - `esbuild` 0.27.1 → 0.27.2
+  - `@cloudflare/workers-types` 4.20251229.0 → 4.20260109.0
   - `globals` 16.5.0 → 17.0.0
   - `typescript-eslint` 8.50.1 → 8.52.0
   - `vite` 7.3.0 → 7.3.1

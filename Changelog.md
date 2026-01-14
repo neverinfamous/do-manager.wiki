@@ -7,11 +7,15 @@ All notable changes to DO Manager.
 ## [Unreleased]
 
 ### Changed
+- **Node.js 24 LTS Baseline**: Upgraded from Node 20 to Node 24 LTS across all configurations
+  - Dockerfile updated to use `node:24-alpine` for both builder and runtime stages
+  - GitHub Actions workflows updated to use Node 24.x as primary version
+  - `package.json` now includes `engines` field requiring Node.js >=24.0.0
+  - README prerequisites updated to specify Node.js 24+ (LTS)
 - **Dependency Updates**
-  - `@cloudflare/workers-types` 4.20260109.0 → 4.20260113.0
-  - `@types/node` 25.0.3 → 25.0.7
-  - `@types/react` 19.2.7 → 19.2.8
-  - `typescript-eslint` 8.52.0 → 8.53.0
+  - `@cloudflare/workers-types` 4.20260113.0 → 4.20260114.0
+  - `@types/node` 25.0.7 → 25.0.8
+  - `wrangler` 4.58.0 → 4.59.1
 
 ---
 

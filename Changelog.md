@@ -13,9 +13,14 @@ All notable changes to DO Manager.
   - `package.json` now includes `engines` field requiring Node.js >=24.0.0
   - README prerequisites updated to specify Node.js 24+ (LTS)
 - **Dependency Updates**
-  - `@cloudflare/workers-types` 4.20260113.0 → 4.20260114.0
-  - `@types/node` 25.0.7 → 25.0.8
-  - `wrangler` 4.58.0 → 4.59.1
+  - `@cloudflare/workers-types` 4.20260113.0 → 4.20260124.0
+  - `@types/node` 25.0.7 → 25.0.10
+  - `@types/react` 19.2.8 → 19.2.9
+  - `globals` 17.0.0 → 17.1.0
+  - `lucide-react` 0.562.0 → 0.563.0
+  - `sql-formatter` 15.6.12 → 15.7.0
+  - `typescript-eslint` 8.53.0 → 8.53.1
+  - `wrangler` 4.58.0 → 4.60.0
 
 ---
 

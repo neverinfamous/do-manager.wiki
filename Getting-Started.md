@@ -38,11 +38,13 @@ npx wrangler d1 execute do-manager-metadata-dev --local --file=worker/schema.sql
 You need two terminals:
 
 **Terminal 1 — Frontend (Vite)**
+
 ```bash
 npm run dev
 ```
 
 **Terminal 2 — Worker (Wrangler)**
+
 ```bash
 npx wrangler dev --config wrangler.dev.toml --local
 ```
@@ -87,4 +89,3 @@ do-manager/
 - [Docker Deployment](Docker-Deployment) — Run with Docker
 - [Admin Hooks](Admin-Hooks) — Enable storage management for your DOs
 - [Features](Features) — Explore all capabilities
-

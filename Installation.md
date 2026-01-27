@@ -95,6 +95,7 @@ DO Manager uses Cloudflare Access (Zero Trust) for enterprise authentication.
 ### 5.3 Get Team Domain
 
 Your team domain is shown in Zero Trust settings:
+
 - Format: `https://yourteam.cloudflareaccess.com`
 
 ---
@@ -133,6 +134,7 @@ npx wrangler secret put POLICY_AUD
 ### Finding Your Account ID
 
 Your account ID is in your Cloudflare dashboard URL:
+
 ```
 https://dash.cloudflare.com/ACCOUNT_ID/...
 ```
@@ -177,4 +179,3 @@ To use a custom domain:
 - [Admin Hooks](Admin-Hooks) — Enable storage management for your DOs
 - [Features](Features) — Learn about all available features
 - [Troubleshooting](Troubleshooting) — Common issues and solutions
-

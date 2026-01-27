@@ -7,26 +7,30 @@ All notable changes to DO Manager.
 ## [Unreleased]
 
 ### Changed
+
 - **Node.js 24 LTS Baseline**: Upgraded from Node 20 to Node 24 LTS across all configurations
   - Dockerfile updated to use `node:24-alpine` for both builder and runtime stages
   - GitHub Actions workflows updated to use Node 24.x as primary version
   - `package.json` now includes `engines` field requiring Node.js >=24.0.0
   - README prerequisites updated to specify Node.js 24+ (LTS)
 - **Dependency Updates**
-  - `@cloudflare/workers-types` 4.20260113.0 → 4.20260124.0
+  - `@cloudflare/workers-types` 4.20260113.0 → 4.20260127.0
   - `@types/node` 25.0.7 → 25.0.10
-  - `@types/react` 19.2.8 → 19.2.9
+  - `@types/react` 19.2.8 → 19.2.10
   - `globals` 17.0.0 → 17.1.0
   - `lucide-react` 0.562.0 → 0.563.0
+  - `react` 19.2.3 → 19.2.4
+  - `react-dom` 19.2.3 → 19.2.4
   - `sql-formatter` 15.6.12 → 15.7.0
-  - `typescript-eslint` 8.53.0 → 8.53.1
-  - `wrangler` 4.58.0 → 4.60.0
+  - `typescript-eslint` 8.53.0 → 8.54.0
+  - `wrangler` 4.58.0 → 4.61.0
 
 ---
 
 ## [1.3.0] - 2026-01-08
 
 ### Changed
+
 - **Dependency Updates**
   - `@cloudflare/workers-types` 4.20251229.0 → 4.20260109.0
   - `globals` 16.5.0 → 17.0.0
@@ -35,6 +39,7 @@ All notable changes to DO Manager.
   - `wrangler` 4.56.0 → 4.58.0
 
 ### Added
+
 - **Granular Webhook Events** - Added 7 new webhook event types for fine-grained notifications
   - **Storage events**: `storage_create`, `storage_update`, `storage_delete`
   - **Instance events**: `instance_create`, `instance_delete`
@@ -56,6 +61,7 @@ All notable changes to DO Manager.
 ## [1.2.0] - 2026-01-05
 
 ### Added
+
 - **Instance Migration** - Migrate instances between namespaces with full data transfer
   - **Three Cutover Modes:**
     - `Copy Only` — Source instance remains unchanged
@@ -68,12 +74,14 @@ All notable changes to DO Manager.
   - New job type: `migrate_instance` in Job History
 
 ### Changed
+
 - **Admin Hooks Package** (`do-manager-admin-hooks`) - Added freeze/unfreeze functionality
   - New endpoints: `PUT /admin/:name/freeze`, `DELETE /admin/:name/freeze`, `GET /admin/:name/freeze`
   - Frozen instances return 423 (Locked) on write operations (put, delete, import)
   - Required for `Copy + Freeze Source` migration mode
 
 ### Fixed
+
 - **Local Development Auth** — Fixed authentication bypass detection when running `wrangler dev` with custom routes configured
 
 ---
@@ -81,9 +89,11 @@ All notable changes to DO Manager.
 ## [1.1.0] - 2025-12-10
 
 ### Documentation
+
 - **Added** [Migration Guide](Migration-Guide) to wiki - Comprehensive documentation for the automated in-app migration system covering all 6 schema migrations
 
 ### Security
+
 - **CVE-2025-62408** - Fixed c-ares vulnerability in Docker image by explicitly upgrading from 1.34.5-r0 to 1.34.6-r0
 - Added Cloudflare Dashboard icon-link to the main header for quick access to Durable Objects panel.
 - **Search Optimization** - Significant performance improvements for all search features
@@ -119,8 +129,8 @@ All notable changes to DO Manager.
   - New database migration (`phase10.sql`) adds `tags` column to instances table
   - New API endpoints: `PUT /api/instances/:id/tags`, `POST /api/search/tags`
 
-
 ### Added
+
 - **Automated Database Migrations**: In-app database upgrade system with visual banner
   - Yellow upgrade banner appears when schema migrations are pending
   - One-click "Upgrade Now" button to apply all pending migrations
@@ -152,13 +162,13 @@ All notable changes to DO Manager.
   - Allow destructive queries toggle (DROP, DELETE, TRUNCATE)
   - **Quick Queries** dropdown with grouped SQL templates (Information, Select Data, Modify Data, Table Management)
 - **Deep Clone Namespace** - Clone entire namespace including all instances and their storage data
-
   - Toggle option in Clone Namespace dialog: "Configuration only" or "Deep Clone"
   - Deep Clone requires admin hooks to be enabled
   - **Two-phase atomic approach**: Phase 1 clones all storage, Phase 2 batch-inserts D1 records
   - Uses D1 batch operations for atomic instance record creation
   - Automatic rollback on failure (deletes partial data if cloning fails midway)
   - Progress info and warnings for any instances that fail to clone
+
 - **Rename Instance** - Rename tracked instances via pencil icon in the instance list
 - **Rename Key** - Edit storage key names directly in the Edit Key dialog (previously the key field was read-only)
 - **Import Keys: JSON Paste Support** - Paste JSON directly into the Import Keys dialog as an alternative to file upload
@@ -176,11 +186,13 @@ All notable changes to DO Manager.
   - **Intentional exceptions** documented in webhooks.ts (circular dependency) and helpers.ts (no env access)
 
 ### Fixed
+
 - **Alarm Job History** - `delete_alarm` now logs to Job History (previously only `set_alarm` was tracked)
 - **Alarm Indicator Persistence** - Alarm indicator on Instances page now correctly clears after deleting an alarm (cache invalidation was missing)
 - **Alarm Completion Detection** - `alarm_completed` now appears in Job History when alarms fire; alarm indicators update correctly when viewing Instances page (previously required visiting Health tab)
 
 ### Changed
+
 - **Maximum TypeScript Strictness** - All strict type-checking options enabled
   - All `strict` family options explicitly enabled
   - `exactOptionalPropertyTypes: true`
@@ -225,6 +237,7 @@ All notable changes to DO Manager.
 ---
 
 ### Performance Improvements
+
 - **Frontend Caching Layer**
   - Implemented centralized in-memory caching with configurable TTLs (5min default, 2min for metrics/health)
   - Added smart validation with `skipCache` parameters for all API services
@@ -240,6 +253,7 @@ All notable changes to DO Manager.
   - Significantly reduced Health Dashboard load latency by ~60%
 
 ### Changed
+
 - Refactored all 14 API service files to use shared `apiFetch` utility with built-in retry and caching support
 - Standardized error handling across frontend data layer
 
@@ -252,6 +266,7 @@ First stable release of DO Manager — a full-featured web application for manag
 ### Features
 
 #### Namespace Management
+
 - Auto-discover DO namespaces from Cloudflare API
 - Manual configuration for custom setups
 - Clone namespace configurations
@@ -261,6 +276,7 @@ First stable release of DO Manager — a full-featured web application for manag
 - Support for SQLite and KV storage backends
 
 #### Instance Management
+
 - Track DO instances by name or hex ID
 - Create new instances with custom names
 - Clone instances with full storage copy
@@ -270,6 +286,7 @@ First stable release of DO Manager — a full-featured web application for manag
 - Instance diff — compare storage between two instances
 
 #### SQL Console (SQLite-backed DOs)
+
 - Execute raw SQL queries against SQLite storage
 - Query Builder with pre-built templates:
   - Select All Rows, Row Count, Table Schema
@@ -280,6 +297,7 @@ First stable release of DO Manager — a full-featured web application for manag
 - Sortable results table
 
 #### Multi-Select & Batch Operations
+
 - Always-visible checkboxes on lists
 - Batch download (namespaces) — ZIP with manifest
 - Batch download (instances) — ZIP with manifest
@@ -290,6 +308,7 @@ First stable release of DO Manager — a full-featured web application for manag
 - Floating selection toolbar with count and actions
 
 #### Storage Management
+
 - Key search & filter
 - Multi-select keys for batch operations
 - Batch export keys as JSON
@@ -299,27 +318,32 @@ First stable release of DO Manager — a full-featured web application for manag
 - Clickable key rows for easy editing
 
 #### Admin Hook System
+
 - NPM package (`do-manager-admin-hooks`) for easy integration
 - Copy-paste template option for custom setups
 - Support for both SQLite and KV backends
 - Full endpoint documentation
 
 #### Alarms
+
 - View current alarm state
 - Set new alarms with date/time picker
 - Delete existing alarms
 
 #### R2 Backup & Restore
+
 - Snapshot DO storage to R2
 - Browse backup history
 - Restore from any backup with auto-refresh
 
 #### Metrics Dashboard
+
 - Request volume over time
 - Storage usage visualization
 - CPU time metrics (average and total)
 
 #### Global Search
+
 - Cross-namespace key search
 - Value search within JSON
 - Namespace filtering
@@ -329,6 +353,7 @@ First stable release of DO Manager — a full-featured web application for manag
 - Job tracking integration
 
 #### Job History
+
 - Comprehensive operation tracking:
   - Namespace operations (create, delete, clone, download)
   - Instance operations (create, delete, clone, download)
@@ -341,6 +366,7 @@ First stable release of DO Manager — a full-featured web application for manag
 - Filter by status or namespace
 
 #### Webhook Notifications
+
 - Event-driven webhooks for key events:
   - `backup_complete`, `restore_complete`
   - `alarm_set`, `alarm_deleted`
@@ -349,6 +375,7 @@ First stable release of DO Manager — a full-featured web application for manag
 - Test webhook endpoint connectivity
 
 #### Health Dashboard
+
 - System overview (namespaces, instances, alarms)
 - Stale instance detection (7+ days inactive)
 - Storage quota alerts (80% warning, 90% critical of 10GB limit)
@@ -357,6 +384,7 @@ First stable release of DO Manager — a full-featured web application for manag
 - Recent activity timeline (24h/7d)
 
 #### User Experience
+
 - Dark/Light/System theme modes
 - Responsive design
 - Enterprise auth via Cloudflare Access
@@ -364,10 +392,10 @@ First stable release of DO Manager — a full-featured web application for manag
 
 ### Tech Stack
 
-| Layer | Technologies |
-|-------|--------------|
+| Layer        | Technologies                                                               |
+| ------------ | -------------------------------------------------------------------------- |
 | **Frontend** | React 19.2.0, TypeScript 5.9.3, Vite 7.2.4, Tailwind CSS 4.1.17, shadcn/ui |
-| **Backend** | Cloudflare Workers, D1, R2, Zero Trust |
+| **Backend**  | Cloudflare Workers, D1, R2, Zero Trust                                     |
 
 ### Deployment Options
 
@@ -382,4 +410,3 @@ First stable release of DO Manager — a full-featured web application for manag
 - [Live Demo](https://do.adamic.tech/)
 - [Docker Hub](https://hub.docker.com/r/writenotenow/do-manager)
 - [Admin Hooks NPM Package](https://www.npmjs.com/package/do-manager-admin-hooks)
-

@@ -25,12 +25,12 @@ npx wrangler d1 execute do-manager-metadata --remote --file=worker/schema.sql
 
 ### 3. Get Cloudflare Credentials
 
-| Credential | Where to Find |
-|------------|---------------|
-| `ACCOUNT_ID` | Dashboard URL: `dash.cloudflare.com/{ACCOUNT_ID}/...` |
-| `API_KEY` | [API Tokens](https://dash.cloudflare.com/profile/api-tokens) → Create Token → **Workers Scripts Read** + **D1 Edit** |
-| `TEAM_DOMAIN` | [Zero Trust](https://one.dash.cloudflare.com/) → Settings → Custom Pages |
-| `POLICY_AUD` | Zero Trust → Access → Applications → Your App → AUD tag |
+| Credential    | Where to Find                                                                                                        |
+| ------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `ACCOUNT_ID`  | Dashboard URL: `dash.cloudflare.com/{ACCOUNT_ID}/...`                                                                |
+| `API_KEY`     | [API Tokens](https://dash.cloudflare.com/profile/api-tokens) → Create Token → **Workers Scripts Read** + **D1 Edit** |
+| `TEAM_DOMAIN` | [Zero Trust](https://one.dash.cloudflare.com/) → Settings → Custom Pages                                             |
+| `POLICY_AUD`  | Zero Trust → Access → Applications → Your App → AUD tag                                                              |
 
 ---
 
@@ -103,37 +103,37 @@ docker compose up -d
 
 ## Environment Variables
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `ACCOUNT_ID` | Yes | Cloudflare Account ID |
-| `API_KEY` | Yes | API Token with Workers Scripts Read + D1 Edit permission |
-| `TEAM_DOMAIN` | Yes | `https://yourteam.cloudflareaccess.com` |
-| `POLICY_AUD` | Yes | Cloudflare Access Application AUD tag |
-| `PORT` | No | Port (default: `8787`) |
-| `NODE_ENV` | No | Environment (default: `production`) |
+| Variable      | Required | Description                                              |
+| ------------- | -------- | -------------------------------------------------------- |
+| `ACCOUNT_ID`  | Yes      | Cloudflare Account ID                                    |
+| `API_KEY`     | Yes      | API Token with Workers Scripts Read + D1 Edit permission |
+| `TEAM_DOMAIN` | Yes      | `https://yourteam.cloudflareaccess.com`                  |
+| `POLICY_AUD`  | Yes      | Cloudflare Access Application AUD tag                    |
+| `PORT`        | No       | Port (default: `8787`)                                   |
+| `NODE_ENV`    | No       | Environment (default: `production`)                      |
 
 ---
 
 ## Available Tags
 
-| Tag | Description |
-|-----|-------------|
-| `latest` | Latest stable release |
-| `v1.3.0` | Specific version (recommended for production) |
-| `sha-XXXXXX` | Commit SHA for reproducible builds |
+| Tag          | Description                                   |
+| ------------ | --------------------------------------------- |
+| `latest`     | Latest stable release                         |
+| `v1.3.0`     | Specific version (recommended for production) |
+| `sha-XXXXXX` | Commit SHA for reproducible builds            |
 
 ---
 
 ## Container Info
 
-| Property | Value |
-|----------|-------|
-| Base Image | `node:20-alpine` |
-| Size | ~150MB |
-| Architectures | `linux/amd64`, `linux/arm64` |
-| Port | `8787` |
-| User | Non-root (`app`) |
-| Health Endpoint | `/health` |
+| Property        | Value                        |
+| --------------- | ---------------------------- |
+| Base Image      | `node:20-alpine`             |
+| Size            | ~150MB                       |
+| Architectures   | `linux/amd64`, `linux/arm64` |
+| Port            | `8787`                       |
+| User            | Non-root (`app`)             |
+| Health Endpoint | `/health`                    |
 
 ---
 
@@ -150,6 +150,7 @@ npx wrangler d1 execute do-manager-metadata --remote --file=worker/schema.sql
 ### Update Container
 
 **Docker:**
+
 ```bash
 docker pull writenotenow/do-manager:latest
 docker stop do-manager && docker rm do-manager
@@ -157,6 +158,7 @@ docker stop do-manager && docker rm do-manager
 ```
 
 **Docker Compose:**
+
 ```bash
 docker compose pull && docker compose up -d
 ```
@@ -184,11 +186,13 @@ docker run -d -p 8787:8787 \
 ### Container Won't Start
 
 Check logs:
+
 ```bash
 docker logs do-manager
 ```
 
 Common causes:
+
 - Missing environment variables
 - Port already in use
 
@@ -212,4 +216,3 @@ curl -X GET "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers
 - [Admin Hooks](Admin-Hooks) — Enable storage management for your DOs
 - [Features](Features) — Learn about all available features
 - [Troubleshooting](Troubleshooting) — More solutions
-

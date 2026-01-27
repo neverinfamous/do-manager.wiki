@@ -7,6 +7,7 @@ Admin hooks are required to manage a Durable Object's storage through DO Manager
 ## Overview
 
 Admin hooks expose HTTP endpoints on your Durable Object that DO Manager uses to:
+
 - List and read storage keys/values
 - Create, update, and delete keys
 - Execute SQL queries (SQLite-backed DOs)
@@ -28,7 +29,7 @@ npm install do-manager-admin-hooks
 ### Basic Usage
 
 ```typescript
-import { withAdminHooks } from 'do-manager-admin-hooks';
+import { withAdminHooks } from "do-manager-admin-hooks";
 
 export class MyDurableObject extends withAdminHooks() {
   async fetch(request: Request): Promise<Response> {
@@ -37,7 +38,7 @@ export class MyDurableObject extends withAdminHooks() {
     if (adminResponse) return adminResponse;
 
     // Your custom logic here
-    return new Response('Hello from my Durable Object!');
+    return new Response("Hello from my Durable Object!");
   }
 }
 ```
@@ -48,15 +49,15 @@ That's it! The package handles all admin endpoints automatically.
 
 ```typescript
 export class SecureDO extends withAdminHooks({
-  basePath: '/admin',      // Change admin endpoint path (default: '/admin')
-  requireAuth: true,       // Require authentication
-  adminKey: 'secret-key',  // Admin key for auth
+  basePath: "/admin", // Change admin endpoint path (default: '/admin')
+  requireAuth: true, // Require authentication
+  adminKey: "secret-key", // Admin key for auth
 }) {
   async fetch(request: Request): Promise<Response> {
     const adminResponse = await this.handleAdminRequest(request);
     if (adminResponse) return adminResponse;
 
-    return new Response('Hello!');
+    return new Response("Hello!");
   }
 }
 ```
@@ -93,34 +94,34 @@ export class MyDurableObject implements DurableObject {
     const url = new URL(request.url);
 
     // Admin hook endpoints
-    if (url.pathname.startsWith('/admin')) {
+    if (url.pathname.startsWith("/admin")) {
       return this.handleAdmin(request, url);
     }
 
     // Your business logic
-    return new Response('OK');
+    return new Response("OK");
   }
 
   async handleAdmin(request: Request, url: URL): Promise<Response> {
-    const path = url.pathname.replace('/admin', '');
+    const path = url.pathname.replace("/admin", "");
 
     switch (path) {
-      case '/list':
+      case "/list":
         return this.adminList();
-      case '/get':
-        return this.adminGet(url.searchParams.get('key'));
-      case '/put':
+      case "/get":
+        return this.adminGet(url.searchParams.get("key"));
+      case "/put":
         return this.adminPut(request);
-      case '/delete':
+      case "/delete":
         return this.adminDelete(request);
-      case '/export':
+      case "/export":
         return this.adminExport();
-      case '/import':
+      case "/import":
         return this.adminImport(request);
-      case '/alarm':
+      case "/alarm":
         return this.adminAlarm(request);
       default:
-        return new Response('Not Found', { status: 404 });
+        return new Response("Not Found", { status: 404 });
     }
   }
 
@@ -150,43 +151,43 @@ All endpoints are prefixed with the base path (default: `/admin`).
 
 ### Storage Operations
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/admin/list` | GET | List all storage keys (KV) or tables (SQLite) |
-| `/admin/get?key=X` | GET | Get value for a specific key |
-| `/admin/put` | POST | Set a key-value pair |
-| `/admin/delete` | POST | Delete a key |
+| Endpoint           | Method | Description                                   |
+| ------------------ | ------ | --------------------------------------------- |
+| `/admin/list`      | GET    | List all storage keys (KV) or tables (SQLite) |
+| `/admin/get?key=X` | GET    | Get value for a specific key                  |
+| `/admin/put`       | POST   | Set a key-value pair                          |
+| `/admin/delete`    | POST   | Delete a key                                  |
 
 ### SQL Operations (SQLite only)
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/admin/sql` | POST | Execute SQL query |
+| Endpoint     | Method | Description       |
+| ------------ | ------ | ----------------- |
+| `/admin/sql` | POST   | Execute SQL query |
 
 ### Alarm Operations
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/admin/alarm` | GET | Get current alarm state |
-| `/admin/alarm` | PUT | Set new alarm |
-| `/admin/alarm` | DELETE | Delete existing alarm |
+| Endpoint       | Method | Description             |
+| -------------- | ------ | ----------------------- |
+| `/admin/alarm` | GET    | Get current alarm state |
+| `/admin/alarm` | PUT    | Set new alarm           |
+| `/admin/alarm` | DELETE | Delete existing alarm   |
 
 ### Bulk Operations
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/admin/export` | GET | Export all storage as JSON |
-| `/admin/import` | POST | Import data from JSON |
+| Endpoint        | Method | Description                |
+| --------------- | ------ | -------------------------- |
+| `/admin/export` | GET    | Export all storage as JSON |
+| `/admin/import` | POST   | Import data from JSON      |
 
 ### Freeze Operations
 
 Used for migration cutover mode "Copy + Freeze Source".
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/admin/:name/freeze` | PUT | Freeze instance (block writes) |
+| Endpoint              | Method | Description                      |
+| --------------------- | ------ | -------------------------------- |
+| `/admin/:name/freeze` | PUT    | Freeze instance (block writes)   |
 | `/admin/:name/freeze` | DELETE | Unfreeze instance (allow writes) |
-| `/admin/:name/freeze` | GET | Get current freeze status |
+| `/admin/:name/freeze` | GET    | Get current freeze status        |
 
 When frozen, PUT, DELETE, and IMPORT operations return `423 Locked`.
 
@@ -197,11 +198,13 @@ When frozen, PUT, DELETE, and IMPORT operations return `423 Locked`.
 ### List Keys (KV)
 
 **Request:**
+
 ```
 GET /admin/list
 ```
 
 **Response:**
+
 ```json
 {
   "keys": ["key1", "key2", "key3"]
@@ -211,11 +214,13 @@ GET /admin/list
 ### List Tables (SQLite)
 
 **Request:**
+
 ```
 GET /admin/list
 ```
 
 **Response:**
+
 ```json
 {
   "tables": ["users", "sessions", "logs"]
@@ -225,11 +230,13 @@ GET /admin/list
 ### Get Value
 
 **Request:**
+
 ```
 GET /admin/get?key=mykey
 ```
 
 **Response:**
+
 ```json
 {
   "key": "mykey",
@@ -240,6 +247,7 @@ GET /admin/get?key=mykey
 ### Put Value
 
 **Request:**
+
 ```
 POST /admin/put
 Content-Type: application/json
@@ -251,6 +259,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "success": true
@@ -260,6 +269,7 @@ Content-Type: application/json
 ### Delete Key
 
 **Request:**
+
 ```
 POST /admin/delete
 Content-Type: application/json
@@ -270,6 +280,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "success": true
@@ -279,6 +290,7 @@ Content-Type: application/json
 ### Execute SQL
 
 **Request:**
+
 ```
 POST /admin/sql
 Content-Type: application/json
@@ -289,6 +301,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "columns": ["id", "name", "email"],
@@ -302,11 +315,13 @@ Content-Type: application/json
 ### Export Storage
 
 **Request:**
+
 ```
 GET /admin/export
 ```
 
 **Response:**
+
 ```json
 {
   "data": {
@@ -321,6 +336,7 @@ GET /admin/export
 ### Import Storage
 
 **Request:**
+
 ```
 POST /admin/import
 Content-Type: application/json
@@ -334,6 +350,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -346,17 +363,19 @@ Content-Type: application/json
 ## Troubleshooting
 
 ### "Admin hook not configured"
+
 - Ensure admin hook methods are added to your DO class
 - Set the endpoint URL in namespace settings
 - Verify your Worker is deployed
 
 ### Clone creates empty instance
+
 - Ensure export returns: `{ data: {...}, exportedAt: "...", keyCount: N }`
 - Ensure import accepts: `{ data: {...} }`
 - The NPM package handles this automatically
 
 ### Admin requests failing
+
 - Check the Worker logs in Cloudflare dashboard
 - Verify the endpoint URL is correct
 - Ensure CORS headers are set if accessing cross-origin
-

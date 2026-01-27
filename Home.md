@@ -27,43 +27,47 @@ DO Manager provides a visual interface for managing Cloudflare Durable Objects w
 
 ## Quick Navigation
 
-| Getting Started | Reference | Operations |
-|-----------------|-----------|------------|
-| [Getting Started](Getting-Started) | [API Reference](API-Reference) | [Features](Features) |
-| [Installation](Installation) | [Admin Hooks](Admin-Hooks) | [Troubleshooting](Troubleshooting) |
-| [Docker Deployment](Docker-Deployment) | [Changelog](Changelog) | |
+| Getting Started                        | Reference                      | Operations                         |
+| -------------------------------------- | ------------------------------ | ---------------------------------- |
+| [Getting Started](Getting-Started)     | [API Reference](API-Reference) | [Features](Features)               |
+| [Installation](Installation)           | [Admin Hooks](Admin-Hooks)     | [Troubleshooting](Troubleshooting) |
+| [Docker Deployment](Docker-Deployment) | [Changelog](Changelog)         |                                    |
 
 ---
 
 ## Tech Stack
 
-| Layer | Technologies |
-|-------|--------------|
+| Layer        | Technologies                                                               |
+| ------------ | -------------------------------------------------------------------------- |
 | **Frontend** | React 19.2.3, TypeScript 5.9.3, Vite 7.3.1, Tailwind CSS 4.1.17, shadcn/ui |
-| **Backend** | Cloudflare Workers, D1, R2, Zero Trust |
+| **Backend**  | Cloudflare Workers, D1, R2, Zero Trust                                     |
 
 ---
 
 ## Key Features at a Glance
 
 ### Namespace & Instance Management
+
 - Auto-discover namespaces from Cloudflare API
 - Clone namespaces and instances
 - Color-code instances for organization
 - Compare storage between two instances
 
 ### SQL Console
+
 - Enhanced SQL editor with syntax highlighting
 - Real-time validation and autocomplete
 - Save frequently used queries
 
 ### Batch Operations
+
 - Multi-select with checkboxes
 - Batch download as ZIP with manifest
 - Batch delete with confirmation
 - Batch backup to R2
 
 ### Monitoring & Alerts
+
 - Metrics dashboard with request volume and CPU time
 - Health dashboard with storage quota alerts
 - Webhook notifications for key events

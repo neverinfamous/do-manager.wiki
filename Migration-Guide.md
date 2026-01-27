@@ -11,6 +11,7 @@ DO Manager includes an **automated migration system** with an in-app upgrade ban
 3. **Done!** - A green success banner confirms the upgrade completed
 
 The automated system:
+
 - Detects legacy installations and handles them automatically
 - Tracks applied migrations in a `schema_version` table
 - Is idempotent (safe to run multiple times)
@@ -96,6 +97,7 @@ This is expected if you run migrations multiple times. The columns already exist
 **Problem:** Migration runs but changes don't appear
 
 **Possible Causes:**
+
 - Wrong database name
 - Using `--local` instead of `--remote` (or vice versa)
 
@@ -135,18 +137,19 @@ wrangler d1 execute do-manager-metadata-dev --local --file=worker/schema.sql
 
 ## Migration History
 
-| Version | Name | Description |
-|---------|------|-------------|
-| 1 | initial_schema | Base schema with namespaces, instances, jobs, audit_log, backups |
-| 2 | webhooks | Event notification webhooks |
-| 3 | alarm_history | Alarm lifecycle tracking |
-| 4 | saved_queries_and_colors | SQL query templates per namespace |
-| 5 | namespace_colors | Visual namespace organization |
-| 6 | instance_tags | Instance tagging and search |
+| Version | Name                     | Description                                                      |
+| ------- | ------------------------ | ---------------------------------------------------------------- |
+| 1       | initial_schema           | Base schema with namespaces, instances, jobs, audit_log, backups |
+| 2       | webhooks                 | Event notification webhooks                                      |
+| 3       | alarm_history            | Alarm lifecycle tracking                                         |
+| 4       | saved_queries_and_colors | SQL query templates per namespace                                |
+| 5       | namespace_colors         | Visual namespace organization                                    |
+| 6       | instance_tags            | Instance tagging and search                                      |
 
 ## Need Help?
 
 If you encounter any issues with the migration, please open an issue on GitHub with:
+
 - The error message
 - Your database binding name
 - Whether you're running in production (`--remote`) or development (`--local`)
@@ -157,4 +160,3 @@ If you encounter any issues with the migration, please open an issue on GitHub w
 - **[[Installation]]** - Set up DO Manager
 - **[[Docker-Deployment]]** - Deploy with Docker
 - **[[Troubleshooting]]** - Common issues
-

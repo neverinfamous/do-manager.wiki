@@ -159,11 +159,13 @@ Content-Type: application/json
 ```
 
 **Cutover Modes:**
+
 - `copy` — Source unchanged
 - `copy_freeze` — Source frozen (read-only)
 - `copy_delete` — Source deleted after migration
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -466,6 +468,7 @@ GET /api/jobs
 ```
 
 Optional query parameters:
+
 - `status` — Filter by status (pending, running, completed, failed)
 - `namespaceId` — Filter by namespace
 
@@ -492,8 +495,8 @@ GET /api/health
 ```
 
 Returns:
+
 - Total namespaces, instances, and alarms
 - Stale instance detection
 - Storage quota alerts
 - Recent activity summary
-

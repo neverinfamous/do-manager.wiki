@@ -22,16 +22,18 @@ All notable changes to DO Manager.
     - `button.tsx` - Made `buttonVariants` internal (removed export)
     - `ThemeContext.tsx` - Split into `theme-context.ts` (types/context) + `ThemeContext.tsx` (component only)
 - **Dependency Updates**
-  - `@cloudflare/workers-types` 4.20260113.0 → 4.20260127.0
-  - `@types/node` 25.0.7 → 25.0.10
-  - `@types/react` 19.2.8 → 19.2.10
-  - `globals` 17.0.0 → 17.1.0
+  - `@cloudflare/workers-types` 4.20260113.0 → 4.20260203.0
+  - `@types/node` 25.0.7 → 25.2.0
+  - `@types/react` 19.2.8 → 19.2.11
+  - `@vitejs/plugin-react` 5.1.0 → 5.1.3
+  - `eslint-plugin-react-refresh` 0.4.26 → 0.5.0
+  - `globals` 17.0.0 → 17.3.0
   - `lucide-react` 0.562.0 → 0.563.0
   - `react` 19.2.3 → 19.2.4
   - `react-dom` 19.2.3 → 19.2.4
   - `sql-formatter` 15.6.12 → 15.7.0
   - `typescript-eslint` 8.53.0 → 8.54.0
-  - `wrangler` 4.58.0 → 4.61.0
+  - `wrangler` 4.58.0 → 4.62.0
 
 ---
 

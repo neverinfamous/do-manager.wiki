@@ -13,6 +13,14 @@ All notable changes to DO Manager.
   - GitHub Actions workflows updated to use Node 24.x as primary version
   - `package.json` now includes `engines` field requiring Node.js >=24.0.0
   - README prerequisites updated to specify Node.js 24+ (LTS)
+- **ESLint Zero-Suppression Sweep**: Achieved 100% zero-suppression frontend codebase
+  - **Created `src/lib/logger.ts`** - Centralized logging utility with structured context support
+  - **Removed all eslint-disable comments** from application code (only `logger.ts` retained via `eslint.config.js` override)
+  - **Files refactored to use logger**: `retry.ts`, `batchApi.ts`, `App.tsx`, `BatchBackupDialog.tsx`, `BatchDeleteDialog.tsx`, `BatchDownloadDialog.tsx`, `GlobalSearch.tsx`, `InstanceListView.tsx`, `NamespaceCard.tsx`, `NamespaceListView.tsx`, `SqlConsole.tsx`, `StorageViewer.tsx`
+  - **Fixed `react-hooks/exhaustive-deps`** in `UnfreezeInstanceDialog.tsx` by wrapping `checkFreezeStatus` in `useCallback`
+  - **Fixed `react-refresh/only-export-components`:**
+    - `button.tsx` - Made `buttonVariants` internal (removed export)
+    - `ThemeContext.tsx` - Split into `theme-context.ts` (types/context) + `ThemeContext.tsx` (component only)
 - **Dependency Updates**
   - `@cloudflare/workers-types` 4.20260113.0 → 4.20260127.0
   - `@types/node` 25.0.7 → 25.0.10

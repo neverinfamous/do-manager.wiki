@@ -27,11 +27,20 @@ All notable changes to DO Manager.
   - Updated `tsconfig.app.json` target/lib from ES2020 → ES2022 (required for `Error` `cause` option)
   - Added `eslint-plugin-react-hooks` eslint peer dep override (plugin hasn't declared ESLint 10 support yet)
   - Removed `brace-expansion` override (no longer needed; was incompatible with minimatch 10.x)
+- **Docker Build Optimization**: Added `.dockerignore` to exclude unnecessary files from build context
+  - Excludes documentation, IDE files, test files, `.git`, `.github`, and other non-essential files
+  - Reduces Docker build context transfer size and improves build speed
+
+### CI/CD
+
+- **Removed Dependabot Auto-Merge Workflow**: Deleted `dependabot-auto-merge.yml` to prevent automatic merging of dependency PRs
+  - Dependabot will still open PRs for visibility into available updates
+  - Dependencies are now updated manually in batched local sessions to avoid unnecessary Docker deployments
 
 ### Dependencies
 
 - **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260302.0
-- **@tailwindcss/postcss**: Updated 4.1.18 → 4.2.0
+- **@tailwindcss/postcss**: Updated 4.1.18 → 4.2.1
 - **@types/node**: Updated 25.2.3 → 25.3.0
 - **@types/prismjs**: Updated 1.26.5 → 1.26.6
 - **@types/react**: Updated 19.2.13 → 19.2.14
@@ -41,9 +50,9 @@ All notable changes to DO Manager.
 - **lucide-react**: Updated 0.563.0 → 0.575.0
 - **sql-formatter**: Updated 15.7.0 → 15.7.2
 - **tailwind-merge**: Updated 3.4.0 → 3.5.0
-- **tailwindcss**: Updated 4.1.18 → 4.2.0
-- **typescript-eslint**: Updated 8.55.0 → 8.56.0
-- **wrangler**: Updated 4.64.0 → 4.67.0
+- **tailwindcss**: Updated 4.1.18 → 4.2.1
+- **typescript-eslint**: Updated 8.55.0 → 8.56.1
+- **wrangler**: Updated 4.64.0 → 4.67.1
 
 ### Security
 

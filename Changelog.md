@@ -6,6 +6,10 @@ All notable changes to DO Manager.
 
 ## [Unreleased]
 
+---
+
+## [1.3.1] - 2026-03-06
+
 ### Changed
 
 - **Node.js 24 LTS Baseline**: Upgraded from Node 20 to Node 24 LTS across all configurations
@@ -33,6 +37,11 @@ All notable changes to DO Manager.
 
 ### CI/CD
 
+- **Automated Dependency Maintenance**: Added GitHub Agentic Workflow (`dependency-maintenance.md`) powered by Copilot (Claude Opus 4)
+  - Runs weekly on Mondays at 9am EST and on manual dispatch
+  - Batches all npm updates, Dockerfile transitive dep audits, and validation into a single PR
+  - Replaces per-dependency Dependabot PRs to avoid excessive Docker/npm deploys
+- **Dependabot npm PRs Suppressed**: Set `open-pull-requests-limit: 0` for npm ecosystem — vulnerability detection remains active, but individual PRs are no longer created
 - **Removed Dependabot Auto-Merge Workflow**: Deleted `dependabot-auto-merge.yml` to prevent automatic merging of dependency PRs
   - Dependabot will still open PRs for visibility into available updates
   - Dependencies are now updated manually in batched local sessions to avoid unnecessary Docker deployments

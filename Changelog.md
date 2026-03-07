@@ -8,6 +8,19 @@ All notable changes to DO Manager.
 
 ---
 
+## [1.3.2] - 2026-03-06
+
+### CI/CD
+
+- **Docker Publish Trigger Fix**: Docker images now only build on tag pushes (`v*`), preventing duplicate builds on every push to main
+- **Tag Condition Fix**: Updated `refs/heads/main` conditions to `startsWith(github.ref, 'refs/tags/v')` for tag-triggered workflows
+
+### Security
+
+- **P111 Exact Pin**: Changed minimatch override from `^10.2.4` (caret) to `10.2.4` (exact) to prevent lockfile drift from Dockerfile patch version
+
+---
+
 ## [1.3.1] - 2026-03-06
 
 ### Changed

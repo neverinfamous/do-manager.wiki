@@ -22,7 +22,6 @@
 
 - [API Reference](API-Reference)
 - [Troubleshooting](Troubleshooting)
-- [Changelog](Changelog)
 
 ---
 

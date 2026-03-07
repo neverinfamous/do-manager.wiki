@@ -39,21 +39,23 @@ All notable changes to DO Manager.
 
 ### Dependencies
 
-- **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260305.0
+- **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260307.1
 - **@tailwindcss/postcss**: Updated 4.1.18 → 4.2.1
-- **@types/node**: Updated 25.2.3 → 25.3.3
+- **@types/node**: Updated 25.2.3 → 25.3.5
 - **@types/prismjs**: Updated 1.26.5 → 1.26.6
 - **@types/react**: Updated 19.2.13 → 19.2.14
-- **eslint**: Updated 9.39.2 → 10.0.2
+- **eslint**: Updated 9.39.2 → 10.0.3
 - **@eslint/js**: Updated 9.39.2 → 10.0.1
 - **eslint-plugin-react-refresh**: Updated 0.5.0 → 0.5.2
 - **globals**: Updated 17.3.0 → 17.4.0
-- **lucide-react**: Updated 0.563.0 → 0.575.0
+- **jose**: Updated 6.1.3 → 6.2.0
+- **lucide-react**: Updated 0.563.0 → 0.577.0
+- **postcss**: Updated 8.5.6 → 8.5.8
 - **sql-formatter**: Updated 15.7.0 → 15.7.2
 - **tailwind-merge**: Updated 3.4.0 → 3.5.0
 - **tailwindcss**: Updated 4.1.18 → 4.2.1
 - **typescript-eslint**: Updated 8.55.0 → 8.56.1
-- **wrangler**: Updated 4.64.0 → 4.69.0
+- **wrangler**: Updated 4.64.0 → 4.71.0
 
 ### Security
 
@@ -63,8 +65,8 @@ All notable changes to DO Manager.
   - Removed `brace-expansion` ^2.0.2 override (incompatible with minimatch 10.x; original vulnerability no longer relevant)
 - **GHSA-7r86-cg39-jmmj, GHSA-23c5-xmqv-rm74** (minimatch ReDoS v2): Fixed matchOne() combinatorial backtracking via top-level minimatch override `^10.2.3` and Docker P111 patching to minimatch@10.2.4
 - **GHSA-mw96-cpmx-2vgc** (rollup path traversal): Updated rollup 4.55.1 → 4.59.0 via npm audit fix
-- **CVE-2026-26960** (tar path traversal): Updated tar override 7.5.2 → 7.5.8
-- **Docker P111 patching**: Added minimatch@10.2.4 to npm CLI patching in both builder and runtime stages; updated tar patch 7.5.2 → 7.5.8
+- **CVE-2026-26960** (tar path traversal): Updated tar override 7.5.2 → 7.5.10
+- **Docker P111 patching**: Added minimatch@10.2.4 to npm CLI patching in both builder and runtime stages; updated tar patch 7.5.2 → 7.5.10
 
 ---
 

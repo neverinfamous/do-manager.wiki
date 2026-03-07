@@ -119,7 +119,7 @@ docker compose up -d
 | Tag          | Description                                   |
 | ------------ | --------------------------------------------- |
 | `latest`     | Latest stable release                         |
-| `v1.3.0`     | Specific version (recommended for production) |
+| `<version>`  | Specific version (recommended for production) |
 | `sha-XXXXXX` | Commit SHA for reproducible builds            |
 
 ---
